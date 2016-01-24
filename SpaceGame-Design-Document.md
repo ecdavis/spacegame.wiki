@@ -15,6 +15,9 @@
  * Celestials have a coordinate within the Solar System (x, y, z) - units are 0.01 AU.
    * Example: Sol has coordinate (0, 0, 0), Earth has coordinate (100, 0, 0), Mars has coordinate (0, 152, 0)
  * Celestials have an internal coordinate system.
+ * Celestials have a physical radius.
+ * Celestials have a physical mass.
+ * Celestials have a warp radius.
 
 ### Static Celestials
  * Created based on Celestial definition.
@@ -29,3 +32,38 @@
    * Minimum one wormhole per Solar System at any given time.
    * Bi-directional - a wormhole celestial in one Solar System has a corresponding wormhole celestial in the connected Solar System.
  * Resources sources: asteroid clusters, ice fields, gas clouds, etc.
+
+# Entities
+ * Physical, interactable object within a Celestial.
+ * Entities have a coordinate within their Celestial (x, y, z) - units are 1 KM.
+ * Entities have a physical radius.
+ * Entities have a physical mass.
+
+## Dynamic Entities
+ * Created dynamically during gameplay.
+ * Dynamic Entities can be destroyed but cannot be harvested.
+ * Dynamic Entities have a physical velocity.
+ * Examples: ships, beacons, towers.
+
+### Fittable
+ * Dynamic Entities have a number of slots which Modules and/or Subsystems can be installed in to modify stats and/or behavior.
+ * Some dynamic entities may have zero fittable slots.
+   * Example: beacons.
+
+### Pilotable
+ * Some Dynamic Entities are marked as Pilotable.
+   * Example: ships.
+ * Pilotable Dynamic Entities may be entered by a pilot and controlled through direct commands.
+
+### Anchorable
+ * Some Dynamic Entities are marked as Anchorable.
+   * Example: beacons, towers.
+ * Anchorable Dynamic Entities may be anchored in space by a pilot.
+   * Anchored Dynamic Entities are immovable (i.e. cannot jump, warp, or thrust).
+   * Anchored Dynamic Entities are permanent until destroyed (i.e. permanent over server reboot)
+
+## Static Entities
+ * Created based on Entity definition.
+ * Static Entities can be harvested but cannot be destroyed.
+ * Examples: asteroids, ice chunks, gas pockets.
+ * Note: stars, planets, moons, etc. are not interactable and therefore not Static Entities.
