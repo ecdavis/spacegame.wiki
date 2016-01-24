@@ -37,6 +37,7 @@
    * Bi-directional - a wormhole celestial in one Solar System has a corresponding wormhole celestial in the connected Solar System.
  * Resources sources: asteroid clusters, ice fields, gas clouds, etc.
 
+
 # Entities
  * Physical, interactable object within a Celestial.
  * Entities have a coordinate within their Celestial (x, y, z) - units are 1 KM.
@@ -98,3 +99,18 @@
 ### Components
  * Components are advanced Materials.
  * Components are manufactured from Resources.
+
+
+# Navigation
+
+
+# Industry
+
+
+# Combat
+
+
+# Economics
+
+
+# Social
