@@ -1,13 +1,13 @@
 # Environment
 
 ## Solar Systems
- * Created based on Solar System definition.
+ * Created at server start based on Solar System definition.
  * Solar Systems contain a number of Celestials.
  * Solar Systems connected by Links.
  * Solar Systems have an internal coordinate system.
 
 ## Links
- * Created based on Link definition.
+ * Created at server start based on Link definition.
  * Bi-directional connection between two Solar Systems.
 
 ## Celestials
@@ -20,11 +20,11 @@
  * Celestials have a warp radius.
 
 ### Static Celestials
- * Created based on Celestial definition.
+ * Created at server start based on Celestial definition.
  * Discrete astronomical bodies: stars, planets, moons, etc.
 
 ### Dynamic Celestials
- * Created dynamically based on rules in Solar System definition.
+ * Created dynamically during runtime based on rules in Solar System definition and Dynamic Celestial definition.
  * Dynamic Celestials can collapse when a particular condition is met.
    * Expiry Collapse Condition: the Dynamic Celestial will collapse a certain amount of time after it was created.
      * Example: wormholes.
@@ -44,7 +44,7 @@
  * Entities have a physical mass.
 
 ## Dynamic Entities
- * Created dynamically during gameplay.
+ * Created dynamically during gameplay based on Dynamic Entity definition.
  * Dynamic Entities can be destroyed but cannot be harvested.
  * Dynamic Entities have a physical velocity.
  * Examples: ships, beacons, towers.
@@ -67,7 +67,7 @@
    * Anchored Dynamic Entities are permanent until destroyed (i.e. permanent over server reboot)
 
 ## Static Entities
- * Created based on Entity definition.
+ * Created at start based on Static Entity definition **or** created dynamically during runtime based on rules in Dynamic Celestial definition and Static Entity definition.
  * Static Entities can be harvested but cannot be destroyed.
  * Examples: asteroids, ice chunks, gas pockets.
  * Note: stars, planets, moons, etc. are not interactable and therefore not Static Entities.
