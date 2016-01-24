@@ -25,8 +25,12 @@
 
 ### Dynamic Celestials
  * Created dynamically based on rules in Solar System definition.
- * Have an expiry date - will disappear after a certain amount of time.
-   * What happens to the contents when a dynamic celestial disappears?
+ * Dynamic Celestials can collapse when a particular condition is met.
+   * Expiry Collapse Condition: the Dynamic Celestial will collapse a certain amount of time after it was created.
+     * Example: wormholes.
+   * Exhaustion Collapse Condition: the Dynamic Celestial will collapse when it no longer contains any Entities.
+     * Example: resource sources.
+   * At the time of collapse, any Dynamic Entity inside the Dynamic Celestial will be destroyed.
  * Wormholes.
    * Maximum one wormhole per Link in Solar System at any given time.
    * Minimum one wormhole per Solar System at any given time.
