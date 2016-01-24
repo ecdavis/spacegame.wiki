@@ -47,6 +47,7 @@
  * Created dynamically during gameplay based on Dynamic Entity definition.
  * Dynamic Entities can be destroyed but cannot be harvested.
  * Dynamic Entities have a physical velocity.
+ * Dynamic Entities can contain items in a cargo hold or in a fittable slot.
  * Examples: ships, beacons, towers.
 
 ### Fittable
@@ -71,3 +72,28 @@
  * Static Entities can be harvested but cannot be destroyed.
  * Examples: asteroids, ice chunks, gas pockets.
  * Note: stars, planets, moons, etc. are not interactable and therefore not Static Entities.
+
+
+# Items
+ * Physical, interactable object contained within a Dynamic Entity.
+ * Items have a physical area.
+
+## Fittable Items
+ * Some Items are marked as Fittable.
+ * Fittable Items can be installed in a slot on a Dynamic Entity to modify its stats and/or behavior.
+ * Fittable Items have a set of types of Dynamic Entity onto which they can be installed.
+   * Example: Items which only fit on small ships, Items which only fit on large towers, etc.
+ * Fittable Items have a type which determines into which slots they can be installed.
+   * Types are modules and subsystems.
+
+## Materials
+ * Some Items are marked as Material.
+ * Materials are required for manufacturing and construction.
+
+### Resources
+ * Resources are base Materials.
+ * Resources are harvested from Static Entities.
+
+### Components
+ * Components are advanced Materials.
+ * Components are manufactured from Resources.
