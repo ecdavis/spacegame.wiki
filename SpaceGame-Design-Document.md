@@ -76,6 +76,7 @@
 
 # Items
  * Physical, interactable object contained within a Dynamic Entity.
+ * Created dynamically during gameplay based on Item definition.
  * Items have a physical area.
 
 ## Fittable Items
