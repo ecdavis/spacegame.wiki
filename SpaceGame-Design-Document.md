@@ -103,6 +103,46 @@
 
 # Navigation
 
+## Movement
+
+### Thrust
+ * Sub-light movement within Celestials.
+ * Dynamic Entities have stats which determine their maximum velocity.
+
+### Warp
+ * Faster-than-light movement between Celestials within a single Solar System.
+ * Dynamic Entities may have a passive warp drive.
+   * A passive warp drive is not a fittable Item.
+   * A passive warp drive is a flag on a Dynamic Entity which allows it to warp between Celestials.
+
+### Jump
+ * Faster-than-light movement between wormhole Celestials in two Solar Systems connected by a Link.
+ * Dynamic Entities may have an active jump drive.
+   * An active jump drive is a fittable Item.
+   * An active jump drive may be used in a wormhole Celestial to jump the Dynamic Entity to the connected wormhole Celestial.
+ * Dynamic Entities may utilize a jump gate.
+   * A jump gate is an anchorable Dynamic Entity.
+   * When anchored in a wormhole Celestial, a jump gate enables all nearby Dynamic Entities to jump to the connected wormhole Celestial - even if they do not have an active jump drive.
+
+## Scanning
+
+### Local
+
+### Warp
+ * Dynamic Entities have a passive warp scanner.
+   * A passive warp scanner may be used to list all known warp paths from the current Celestial to other Celestials in the system.
+ * Dynamic Entities may have an active warp scanner.
+   * An active warp scanner is a fittable Item.
+   * An active warp scanner may be used to calculate a warp path from the current Celestial to all other Celestials in the system.
+   * Once calculated, the warp path is added to the Dynamic Entity's passive warp scanner.
+   * The warp path is removed once the Dynamic Entity leaves the Solar System.
+ * A warp beacon may be anchored at any Static Celestial in a Solar System.
+   * 
+
+### Wormhole
+
+### Jump
+
 
 # Industry
 
