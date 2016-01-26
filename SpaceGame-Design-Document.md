@@ -71,6 +71,11 @@
  * Anchorable Dynamic Entities may be anchored in space by a pilot.
    * Anchored Dynamic Entities are immovable (i.e. cannot jump, warp, or thrust).
    * Anchored Dynamic Entities are permanent until destroyed (i.e. permanent over server reboot)
+   * Some Anchorable Dynamic Entities may have an Anchor Timer.
+     * The value of the Anchor Timer decrements continuously while the Dynamic Entity is anchored.
+     * The value of the Anchor Timer stops decrementing while the Dynamic Entity is unanchored.
+     * The value of the Anchor Timer never resets.
+     * Once value of the Anchor Timer reaches zero the Dynamic Entity is destroyed.
 
 #### Static Anchorable
  * Dynamic Entities marked as Static Anchorable may only be anchored at Static Celestials.
@@ -158,7 +163,7 @@
  * A warp beacon is a Static Anchorable which may be anchored at any Static Celestial in a Solar System.
    * A warp beacon provides all Dynamic Entities in the Solar System with a known warp path from their current Celestial to the Static Celestial containing the warp beacon.
  * A temporary warp beacon is a Dynamic Anchorable which may be anchored at any Celestial in a Solar System.
-   * A temporary warp beacon has an Anchor Timer. Once the Timer reaches zero, the temporary warp beacon is destroyed.
+   * A temporary warp beacon has an Anchor Timer.
    * A temporary warp beacon provides all Dynamic Entities in the Solar System with a known warp path from their current Celestial to the Celestial containing the temporary warp beacon.
 
 ### Wormhole
