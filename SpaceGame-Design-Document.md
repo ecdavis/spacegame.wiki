@@ -31,6 +31,10 @@
    * Exhaustion Collapse Condition: the Dynamic Celestial will collapse when it no longer contains any Entities.
      * Example: resource sources.
    * At the time of collapse, any Dynamic Entity inside the Dynamic Celestial will be destroyed.
+   * Open question: how to deal with anchorable Entities w.r.t. Dynamic Celestials.
+     * It must be possible to anchor at least a Wormhole Stabilization Beacon at a Dynamic Celestial.
+     * Anchored Entities must not prevent a Dynamic Celestial from collapsing.
+     * Potential solution: divide anchorable flag into two flags: Static Anchorable and Dynamic Anchorable. Only the latter may be anchored at a Dynamic Celestial. An Entity can never be Pilotable and Dynamic Anchorable.
  * Wormholes.
    * Maximum one wormhole per Link in Solar System at any given time.
    * Minimum one wormhole per Solar System at any given time.
