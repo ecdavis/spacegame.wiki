@@ -86,6 +86,7 @@
  * Dynamic Entities marked as Stabilizing Anchorable may only be anchored at Dynamic Celestials.
  * Stabilizing Anchorable Dynamic Entities transform the containing Dynamic Celestial into a Static Celestial.
    * Example: Wormhole Stabilizing Beacon.
+
 ## Static Entities
  * Created at start based on Static Entity definition **or** created dynamically during runtime based on rules in Dynamic Celestial definition and Static Entity definition.
  * Static Entities can be harvested but cannot be destroyed.
