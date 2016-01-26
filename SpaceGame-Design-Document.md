@@ -155,8 +155,11 @@
    * An active warp scanner may be used to calculate a warp path from the current Celestial to all other Celestials in the system.
    * Once calculated, the warp path is added to the Dynamic Entity's passive warp scanner.
    * The warp path is removed once the Dynamic Entity leaves the Solar System.
- * A warp beacon may be anchored at any Static Celestial in a Solar System.
-   * 
+ * A warp beacon is a Static Anchorable which may be anchored at any Static Celestial in a Solar System.
+   * A warp beacon provides all Dynamic Entities in the Solar System with a known warp path from their current Celestial to the Static Celestial containing the warp beacon.
+ * A temporary warp beacon is a Dynamic Anchorable which may be anchored at any Celestial in a Solar System.
+   * A temporary warp beacon has an Anchor Timer. Once the Timer reaches zero, the temporary warp beacon is destroyed.
+   * A temporary warp beacon provides all Dynamic Entities in the Solar System with a known warp path from their current Celestial to the Celestial containing the temporary warp beacon.
 
 ### Wormhole
 
