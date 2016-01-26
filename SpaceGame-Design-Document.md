@@ -66,12 +66,26 @@
  * Pilotable Dynamic Entities may be entered by a pilot and controlled through direct commands.
 
 ### Anchorable
- * Some Dynamic Entities are marked as Anchorable.
+ * Some Dynamic Entities are marked as Static Anchorable, Dynamic Anchorable, or Stabilizing Anchorable.
    * Example: beacons, towers.
  * Anchorable Dynamic Entities may be anchored in space by a pilot.
    * Anchored Dynamic Entities are immovable (i.e. cannot jump, warp, or thrust).
    * Anchored Dynamic Entities are permanent until destroyed (i.e. permanent over server reboot)
 
+#### Static Anchorable
+ * Dynamic Entities marked as Static Anchorable may only be anchored at Static Celestials.
+   * Example: beacons, ships.
+ * Static Anchorable Dynamic Entities may also be marked as Pilotable.
+
+#### Dynamic Anchorable
+ * Dynamic Entities marked as Dynamic Anchorable may be anchored at both Static Celestials and Dynamic Celestials.
+   * Example: temporary beacons, towers.
+ * Dynamic Anchorable Dynamic Entities may never be marked as Pilotable.
+
+#### Stabilizing Anchorable
+ * Dynamic Entities marked as Stabilizing Anchorable may only be anchored at Dynamic Celestials.
+ * Stabilizing Anchorable Dynamic Entities transform the containing Dynamic Celestial into a Static Celestial.
+   * Example: Wormhole Stabilizing Beacon.
 ## Static Entities
  * Created at start based on Static Entity definition **or** created dynamically during runtime based on rules in Dynamic Celestial definition and Static Entity definition.
  * Static Entities can be harvested but cannot be destroyed.
