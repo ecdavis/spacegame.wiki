@@ -90,7 +90,8 @@
 #### Stabilizing Anchorable
  * Dynamic Entities marked as Stabilizing Anchorable may only be anchored at Dynamic Celestials.
  * Stabilizing Anchorable Dynamic Entities transform the containing Dynamic Celestial into a Static Celestial.
-   * Example: Wormhole Stabilizing Beacon.
+   * Example: Wormhole Beacon.
+ * Stabilizing Anchorable Dynamic Entities may never be marked as Pilotable.
 
 ## Static Entities
  * Created at start based on Static Entity definition **or** created dynamically during runtime based on rules in Dynamic Celestial definition and Static Entity definition.
@@ -159,16 +160,24 @@
    * An active warp scanner is a fittable Item.
    * An active warp scanner may be used to calculate a warp path from the current Celestial to all other Celestials in the system.
    * Once calculated, the warp path is added to the Dynamic Entity's passive warp scanner.
-   * The warp path is removed once the Dynamic Entity leaves the Solar System.
+   * The warp path is removed from the Dynamic Entity's passive warp scanner once the Dynamic Entity leaves the Solar System.
  * A warp beacon is a Static Anchorable which may be anchored at any Static Celestial in a Solar System.
    * A warp beacon provides all Dynamic Entities in the Solar System with a known warp path from their current Celestial to the Static Celestial containing the warp beacon.
  * A temporary warp beacon is a Dynamic Anchorable which may be anchored at any Celestial in a Solar System.
    * A temporary warp beacon has an Anchor Timer.
    * A temporary warp beacon provides all Dynamic Entities in the Solar System with a known warp path from their current Celestial to the Celestial containing the temporary warp beacon.
 
-### Wormhole
-
 ### Jump
+ * Dynamic Entities have a passive jump scanner.
+   * A passive jump scanner may be used to list the known jump path (if any) from the current Celestial to the destination Celestial in the Linked Solar System.
+ * Dynamic Entities may have an active jump scanner.
+   * An active jump scanner is a fittable Item.
+   * An active jump scanner may be used to calculate the jump path from the current Celestial to the destination Celestial in the Linked Solar System.
+   * Once calculated, the jump path is added to the Dynamic Entity's passive jump scanner.
+   * The jump path is removed from the Dynamic Entity's passive jump scanner once the Dynamic Entity leaves the Solar System.
+ * A wormhole beacon is a Stabilizing Anchorable which may be anchored at any Dynamic Celestial with the Wormhole flag.
+   * A wormhole beacon provides all Dynamic Entities in the Celestial with the known jump path from the Celestial to the destination Celestial in the Linked Solar System.
+   * Since it is a Stabilizing Anchorable, the wormhole beacon also turns the container Dynamic Celestial into a Static Celestial.
 
 
 # Industry
