@@ -100,6 +100,54 @@
  * Note: stars, planets, moons, etc. are not interactable and therefore not Static Entities.
 
 
+# Environment Generation
+
+## Content
+ * Objects that describe the game environment at runtime.
+ * Universe, Star Systems, Links, Celestials, Entities, etc.
+
+## Definitions
+ * A function that produces a single content object ready to be added to the game environment.
+ * Used to generate a discrete piece of content.
+ * Definitions must have no side effects.
+
+## Rules
+ * A function which calls a single definition multiple times and adds the returned content objects to the game environment.
+ * Used to generate a discrete chunk of content.
+ * Rules have side effects by design, but must be idempotent. *Note:* randomness can be used, but executing a set of rules in the same order with the same random seed must be idempotent.
+ * Rules are marked either static or dynamic.
+
+### Static Rules
+ * Static Rules produce content objects intended to be persisted to disk.
+
+### Dynamic Rules
+ * Dynamic Rules produce content objects intended to exist only at runtime.
+
+## Resets
+ * A function which runs all rules associated with a content object.
+ * Rules are run in sequential order based on the order in which they are defined.
+ * Resets are either static or dynamic.
+
+### Static Resets
+ * Used to generate persistent content objects.
+ * Typically run once per game environment.
+
+### Dynamic Resets
+ * Used to periodically populate/repopulate the game environment with dynamic content objects.
+
+## Examples
+
+### Universe
+ * A Universe reset will likely be run manually to procedurally generate a game environment prior to launching the server.
+ * Universe rules may include functions like: generate_star_systems, generate_links, set_core_star_systems, etc.
+ * Universe rules which generate Star Systems will likely generate static and dynamic rules for those Star Systems. Once the static Universe reset is complete, each Star System should be reset statically to ensure a game environment is generated in its entirety.
+
+### Star System
+ * Static Star System resets will likely be run as part of a manual Universe reset.
+ * Static Star System rules may include functions like: generate_stars, generate_planets, generate_moons, set_core_celestials, etc.
+ * Dynamic Star System resets will be run at boot and periodically at runtime to populate Star Systems with Dynamic Celestials.
+ * Dynamic Star System rules may include functions like: generate_wormholes, generate_resource_belts, etc.
+
 # Items
  * Physical, interactable object contained within a Dynamic Entity.
  * Created dynamically during gameplay based on Item definition.
