@@ -1,18 +1,18 @@
 # Environment
 
-## Solar Systems
- * Created at server start based on Solar System definition.
- * Solar Systems contain a number of Celestials.
- * Solar Systems connected by Links.
- * Solar Systems have an internal coordinate system.
+## Star Systems
+ * Created at server start based on Star System definition.
+ * Star Systems contain a number of Celestials.
+ * Star Systems connected by Links.
+ * Star Systems have an internal coordinate system.
 
 ## Links
  * Created at server start based on Link definition.
- * Bi-directional connection between two Solar Systems.
+ * Bi-directional connection between two Star Systems.
 
 ## Celestials
- * Physical location within a Solar System.
- * Celestials have a coordinate within the Solar System (x, y, z) - units are 0.01 AU.
+ * Physical location within a Star System.
+ * Celestials have a coordinate within the Star System (x, y, z) - units are 0.01 AU.
    * Example: Sol has coordinate (0, 0, 0), Earth has coordinate (100, 0, 0), Mars has coordinate (0, 152, 0)
  * Celestials have an internal coordinate system.
  * Celestials have a physical radius.
@@ -24,7 +24,7 @@
  * Discrete astronomical bodies: stars, planets, moons, etc.
 
 ### Dynamic Celestials
- * Created dynamically during runtime based on rules in Solar System definition and Dynamic Celestial definition.
+ * Created dynamically during runtime based on rules in Star System definition and Dynamic Celestial definition.
  * Dynamic Celestials can collapse when a particular condition is met.
    * Expiry Collapse Condition: the Dynamic Celestial will collapse a certain amount of time after it was created.
      * Example: wormholes.
@@ -36,9 +36,9 @@
      * Anchored Entities must not prevent a Dynamic Celestial from collapsing.
      * Potential solution: divide anchorable flag into two flags: Static Anchorable and Dynamic Anchorable. Only the latter may be anchored at a Dynamic Celestial. An Entity can never be Pilotable and Dynamic Anchorable.
  * Wormholes.
-   * Maximum one wormhole per Link in Solar System at any given time.
-   * Minimum one wormhole per Solar System at any given time.
-   * Bi-directional - a wormhole celestial in one Solar System has a corresponding wormhole celestial in the connected Solar System.
+   * Maximum one wormhole per Link in Star System at any given time.
+   * Minimum one wormhole per Star System at any given time.
+   * Bi-directional - a wormhole celestial in one Star System has a corresponding wormhole celestial in the connected Star System.
  * Resources sources: asteroid clusters, ice fields, gas clouds, etc.
 
 
@@ -135,13 +135,13 @@
  * Dynamic Entities have stats which determine their maximum velocity.
 
 ### Warp
- * Faster-than-light movement between Celestials within a single Solar System.
+ * Faster-than-light movement between Celestials within a single Star System.
  * Dynamic Entities may have a passive warp drive.
    * A passive warp drive is not a fittable Item.
    * A passive warp drive is a flag on a Dynamic Entity which allows it to warp between Celestials.
 
 ### Jump
- * Faster-than-light movement between wormhole Celestials in two Solar Systems connected by a Link.
+ * Faster-than-light movement between wormhole Celestials in two Star Systems connected by a Link.
  * Dynamic Entities may have an active jump drive.
    * An active jump drive is a fittable Item.
    * An active jump drive may be used in a wormhole Celestial to jump the Dynamic Entity to the connected wormhole Celestial.
@@ -160,23 +160,23 @@
    * An active warp scanner is a fittable Item.
    * An active warp scanner may be used to calculate a warp path from the current Celestial to all other Celestials in the system.
    * Once calculated, the warp path is added to the Dynamic Entity's passive warp scanner.
-   * The warp path is removed from the Dynamic Entity's passive warp scanner once the Dynamic Entity leaves the Solar System.
- * A warp beacon is a Static Anchorable which may be anchored at any Static Celestial in a Solar System.
-   * A warp beacon provides all Dynamic Entities in the Solar System with a known warp path from their current Celestial to the Static Celestial containing the warp beacon.
- * A temporary warp beacon is a Dynamic Anchorable which may be anchored at any Celestial in a Solar System.
+   * The warp path is removed from the Dynamic Entity's passive warp scanner once the Dynamic Entity leaves the Star System.
+ * A warp beacon is a Static Anchorable which may be anchored at any Static Celestial in a Star System.
+   * A warp beacon provides all Dynamic Entities in the Star System with a known warp path from their current Celestial to the Static Celestial containing the warp beacon.
+ * A temporary warp beacon is a Dynamic Anchorable which may be anchored at any Celestial in a Star System.
    * A temporary warp beacon has an Anchor Timer.
-   * A temporary warp beacon provides all Dynamic Entities in the Solar System with a known warp path from their current Celestial to the Celestial containing the temporary warp beacon.
+   * A temporary warp beacon provides all Dynamic Entities in the Star System with a known warp path from their current Celestial to the Celestial containing the temporary warp beacon.
 
 ### Jump
  * Dynamic Entities have a passive jump scanner.
-   * A passive jump scanner may be used to list the known jump path (if any) from the current Celestial to the destination Celestial in the Linked Solar System.
+   * A passive jump scanner may be used to list the known jump path (if any) from the current Celestial to the destination Celestial in the Linked Star System.
  * Dynamic Entities may have an active jump scanner.
    * An active jump scanner is a fittable Item.
-   * An active jump scanner may be used to calculate the jump path from the current Celestial to the destination Celestial in the Linked Solar System.
+   * An active jump scanner may be used to calculate the jump path from the current Celestial to the destination Celestial in the Linked Star System.
    * Once calculated, the jump path is added to the Dynamic Entity's passive jump scanner.
-   * The jump path is removed from the Dynamic Entity's passive jump scanner once the Dynamic Entity leaves the Solar System.
+   * The jump path is removed from the Dynamic Entity's passive jump scanner once the Dynamic Entity leaves the Star System.
  * A wormhole beacon is a Stabilizing Anchorable which may be anchored at any Dynamic Celestial with the Wormhole flag.
-   * A wormhole beacon provides all Dynamic Entities in the Celestial with the known jump path from the Celestial to the destination Celestial in the Linked Solar System.
+   * A wormhole beacon provides all Dynamic Entities in the Celestial with the known jump path from the Celestial to the destination Celestial in the Linked Star System.
    * Since it is a Stabilizing Anchorable, the wormhole beacon also turns the container Dynamic Celestial into a Static Celestial.
 
 
