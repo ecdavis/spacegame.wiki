@@ -109,7 +109,7 @@
 ## Definitions
  * A function that produces a single content object ready to be added to the game environment.
  * Used to generate a discrete piece of content.
- * Definitions must have no side effects.
+ * Definitions must have no side effects. *Note:* randomness may be used, but a unique seed should be provided to the definition. That seed should be generated in an idempotent way.
 
 ## Rules
  * A function which calls a single definition multiple times and adds the returned content objects to the game environment.
