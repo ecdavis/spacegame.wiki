@@ -230,11 +230,22 @@
 
 # Industry
 
+## Harvesting
 
-# Combat
+Extracting Resources from the environment.
 
+## Manufacturing
+
+Converting Resources into Components.
+
+## Construction
+
+Converting Resources and Components into Structures.
 
 # Economics
+
+
+# Combat
 
 
 # Social
